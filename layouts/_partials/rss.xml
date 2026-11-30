@@ -1,0 +1,30 @@
+{{- /* Shared by feed_rss_created.xml and feed_rss_updated.xml. Context: dict "format" (output format name). */ -}}
+{{- $updated := eq .format "rssUpdated" -}}
+{{- $pages := where site.RegularPages "Section" "blog" -}}
+{{- $pages = cond $updated $pages.ByLastmod.Reverse $pages.ByDate.Reverse -}}
+{{- $rfc822 := "Mon, 02 Jan 2006 15:04:05 -0700" -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>{{ site.Title }}</title>
+<link>{{ site.Home.Permalink }}</link>
+<description>{{ site.Params.description }}</description>
+<language>{{ site.Language.Locale }}</language>
+<generator>Hugo</generator>
+{{- with $pages.ByLastmod.Reverse }}
+<lastBuildDate>{{ (index . 0).Lastmod.Format $rfc822 }}</lastBuildDate>
+{{- end }}
+{{- with site.Home.OutputFormats.Get .format }}
+{{ printf "<atom:link href=%q rel=\"self\" type=%q/>" .Permalink .MediaType.Type | safeHTML }}
+{{- end }}
+{{- range $pages }}
+<item>
+<title>{{ .Title }}</title>
+<link>{{ .Permalink }}</link>
+<guid isPermaLink="true">{{ .Permalink }}</guid>
+<pubDate>{{ (cond $updated .Lastmod .Date).Format $rfc822 }}</pubDate>
+<description>{{ .Content | transform.XMLEscape | safeHTML }}</description>
+</item>
+{{- end }}
+</channel>
+</rss>

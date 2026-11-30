@@ -1,3 +1,4 @@
-site/
+public/
+resources/
+.hugo_build.lock
 *.swp
-.cache/

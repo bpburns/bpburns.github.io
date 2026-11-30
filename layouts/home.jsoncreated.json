@@ -1,0 +1,1 @@
+{{- partial "json-feed.json" (dict "format" "jsonCreated") -}}

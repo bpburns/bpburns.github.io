@@ -1,0 +1,69 @@
+baseURL = "https://bpburns.github.io/"
+locale = "en"
+title = "Brian Barefoot Burns"
+timeZone = "America/Phoenix"
+disableKinds = ["taxonomy", "term"]
+
+[params]
+description = "Brian's personal blog"
+
+[module.hugoVersion]
+min = "0.158.0"
+
+# Matches the URLs of the old Material for MkDocs blog.
+[permalinks.page]
+blog = "/blog/:year/:month/:day/:slug/"
+
+[markup.goldmark.extensions.typographer]
+disable = true
+
+[markup.highlight]
+codeFences = false
+
+# The XML minifier collapses whitespace inside feed item content, breaking code blocks.
+[minify]
+disableXML = true
+
+[[menus.main]]
+name = "Blog"
+pageRef = "/blog"
+weight = 1
+
+[[menus.main]]
+name = "Recipes"
+pageRef = "/recipes"
+weight = 2
+
+[[menus.main]]
+name = "About"
+pageRef = "/about"
+weight = 3
+
+[outputs]
+home = ["html", "rssCreated", "rssUpdated", "jsonCreated", "jsonUpdated"]
+section = ["html"]
+page = ["html"]
+
+[mediaTypes."application/feed+json"]
+suffixes = ["json"]
+
+# Feed file names match the old mkdocs-rss-plugin output so subscribers keep working.
+[outputFormats.rssCreated]
+mediaType = "application/rss+xml"
+baseName = "feed_rss_created"
+rel = "alternate"
+
+[outputFormats.rssUpdated]
+mediaType = "application/rss+xml"
+baseName = "feed_rss_updated"
+rel = "alternate"
+
+[outputFormats.jsonCreated]
+mediaType = "application/feed+json"
+baseName = "feed_json_created"
+isPlainText = true
+
+[outputFormats.jsonUpdated]
+mediaType = "application/feed+json"
+baseName = "feed_json_updated"
+isPlainText = true

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if not .IsHome }}{{ .Title }} - {{ end }}{{ site.Title }}</title>
+<meta name="description" content="{{ or .Description site.Params.description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="data:,">
+{{- with site.Home.OutputFormats.Get "rssCreated" }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">
+{{- end }}
+{{- with resources.Get "css/main.css" | minify }}
+<style>{{ .Content | safeCSS }}</style>
+{{- end }}
+</head>
+<body>
+<header>
+<a class="site" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+<nav>
+{{- range site.Menus.main }}
+<a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ else if $.HasMenuCurrent "main" . }} aria-current="true"{{ end }}>{{ .Name }}</a>
+{{- end }}
+</nav>
+</header>
+<main>
+{{ block "main" . }}{{ end }}
+</main>
+<footer>
+{{- with site.Home.OutputFormats.Get "rssCreated" }}
+<a href="{{ .RelPermalink }}">RSS</a>
+{{- end }}
+</footer>
+</body>
+</html>

@@ -1,4 +1,0 @@
-mkdocs-git-revision-date-localized-plugin
-mkdocs-glightbox
-mkdocs-material[imaging]
-mkdocs-rss-plugin
